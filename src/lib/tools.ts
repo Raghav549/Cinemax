@@ -89,16 +89,16 @@ export const TOOLS: readonly ToolMeta[] = [
     name: "Prompt Token & Context Budget Analyzer",
     tagline: "Token counts and context budget analysis",
     description:
-      "Count tokens with a locally bundled tokenizer, see context-window utilisation, remaining capacity and configurable cost estimates for your prompts.",
+      "Estimate a prompt budget with a transparent character-based heuristic, compare it with a context budget you enter, and calculate input cost from a price you supply. No provider tokenizer or API is used.",
     category: "AI",
     faqs: [
       {
-        question: "Which tokenizer is used?",
-        answer: "A locally bundled byte-pair-encoding tokenizer compatible with common GPT-style vocabularies. Counts are estimates; exact counts depend on the provider's tokenizer.",
+        question: "Are the token counts exact?",
+        answer: "No. This browser-only tool estimates tokens as characters divided by four. Provider tokenizers differ, so use that provider's tokenizer for exact counts."
       },
       {
-        question: "How are costs estimated?",
-        answer: "You set input and output prices per million tokens; the tool multiplies by your token counts. No API calls are made.",
+        question: "How is cost estimated?",
+        answer: "Enter your input price per million tokens; the tool multiplies that rate by the rough input-token estimate. It does not look up prices or make API calls."
       },
     ],
   },
@@ -107,12 +107,12 @@ export const TOOLS: readonly ToolMeta[] = [
     name: "Video Storage & Bitrate Calculator",
     tagline: "Bitrate, file size and compression estimates",
     description:
-      "Calculate video file sizes, required bitrates, durations and target compression settings from resolution, frame rate, duration and quality.",
+      "Estimate decimal file size from duration and average video/audio bitrate, or solve for average bitrate from a target size. Container overhead and variable bitrate are not included.",
     category: "Video",
     faqs: [
       {
-        question: "What bitrate should I use for a given resolution?",
-        answer: "The tool shows recommended bitrate ranges per resolution and frame rate, then computes the resulting file size for your duration.",
+        question: "How is the estimated size calculated?",
+        answer: "It multiplies the entered average video and audio bitrates by duration, then converts bits to decimal gigabytes. Container overhead and variable bitrate are excluded."
       },
       {
         question: "Can I work backwards from a target file size?",
@@ -125,7 +125,7 @@ export const TOOLS: readonly ToolMeta[] = [
     name: "Metadata Inspector & Cleaner",
     tagline: "Inspect and strip image metadata locally",
     description:
-      "Inspect EXIF and embedded metadata in your images and remove it locally — files are never uploaded to a server.",
+      "Check common EXIF, XMP, IPTC and text metadata markers in JPEG, PNG and WebP files, then locally re-encode an image without carrying most metadata forward. Files are never uploaded.",
     category: "Privacy",
     faqs: [
       {
@@ -133,8 +133,8 @@ export const TOOLS: readonly ToolMeta[] = [
         answer: "Never. Inspection and cleaning happen entirely in your browser. The cleaned file is generated on your device.",
       },
       {
-        question: "What metadata is removed?",
-        answer: "EXIF, XMP and comment segments are stripped by re-encoding the image. GPS coordinates, camera serials and timestamps are removed with them.",
+        question: "Can this guarantee every metadata field is removed?",
+        answer: "No. The tool reports common markers and re-encodes the image through the browser canvas, which omits most embedded metadata. It is not a forensic guarantee; verify sensitive files with a dedicated metadata auditor."
       },
     ],
   },
@@ -143,12 +143,12 @@ export const TOOLS: readonly ToolMeta[] = [
     name: "Text Difference & Duplicate Detector",
     tagline: "Word-level diffs and duplicate detection",
     description:
-      "Compare two texts word by word, measure sentence similarity, find repeated paragraphs and download a comparison report.",
+      "Compare two texts locally with a word-like token diff, calculate a normalized matched-token ratio, find exact shared paragraphs and download a text report.",
     category: "Text",
     faqs: [
       {
-        question: "How is similarity measured?",
-        answer: "Sentence-level Jaccard similarity over word sets, plus exact and near-duplicate paragraph detection.",
+        question: "How is the matched-token ratio measured?",
+        answer: "It divides the number of matching word-like tokens in the longest common subsequence by the larger word-like token count. It is not a plagiarism or authorship judgment."
       },
       {
         question: "Can I download the report?",
@@ -179,7 +179,7 @@ export const TOOLS: readonly ToolMeta[] = [
     name: "Screen Size, Aspect Ratio & Cinema Crop Simulator",
     tagline: "Display dimensions and cinematic crop previews",
     description:
-      "Calculate display dimensions, cinematic aspect ratios, letterboxing and cropping, with interactive visual previews and resolution conversions.",
+      "Enter source pixel dimensions, preview a center crop or letterbox at common display and cinema ratios, and calculate the resulting frame dimensions. An optional local image preview never leaves your device.",
     category: "Video",
     faqs: [
       {

@@ -4,6 +4,8 @@ import { listArticles } from "@/lib/content";
 import { ArticleCard } from "@/components/ContentCard";
 import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Knowledge Library — Articles, Tutorials & Reviews",
   description:

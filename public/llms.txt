@@ -30,12 +30,12 @@
 - [Movie Marathon Planner](https://cinemaxtv.space/tools/marathon-planner): Plan movie schedules with breaks.
 - [Color Palette Extractor](https://cinemaxtv.space/tools/color-palette-extractor): Extract HEX/RGB/CSS palettes from images.
 - [AI Hardware Calculator](https://cinemaxtv.space/tools/ai-hardware-calculator): Estimate RAM/VRAM for AI models.
-- [Token Analyzer](https://cinemaxtv.space/tools/token-analyzer): Token counts and context budget analysis.
-- [Video Storage Calculator](https://cinemaxtv.space/tools/video-storage-calculator): Bitrate and file-size estimates.
-- [Metadata Cleaner](https://cinemaxtv.space/tools/metadata-cleaner): Inspect and strip image metadata locally.
-- [Text Diff Detector](https://cinemaxtv.space/tools/text-diff-detector): Word-level text comparison and duplicate detection.
+- [Token Analyzer](https://cinemaxtv.space/tools/token-analyzer): Estimate a prompt budget with a transparent characters-divided-by-four heuristic; provider counts may differ.
+- [Video Storage Calculator](https://cinemaxtv.space/tools/video-storage-calculator): Estimate size from duration and average bitrate, or solve bitrate from a target size.
+- [Metadata Cleaner](https://cinemaxtv.space/tools/metadata-cleaner): Check common image metadata markers and re-encode locally; not a forensic guarantee.
+- [Text Diff Detector](https://cinemaxtv.space/tools/text-diff-detector): Local word-like token diff, matched-token ratio, and exact shared-paragraph detection.
 - [QR Studio](https://cinemaxtv.space/tools/qr-studio): Generate QR codes (PNG/SVG export).
-- [Screen Crop Simulator](https://cinemaxtv.space/tools/screen-crop-simulator): Aspect ratios and cinema crop previews.
+- [Screen Crop Simulator](https://cinemaxtv.space/tools/screen-crop-simulator): Enter dimensions and preview center crop or letterboxing at common aspect ratios.
 
 ## Editorial & Legal
 - [About](https://cinemaxtv.space/about)

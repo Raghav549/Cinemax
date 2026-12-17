@@ -3,6 +3,8 @@ import Link from "next/link";
 import { listRankings } from "@/lib/content";
 import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Rankings — Top 10 Lists & Best-Of",
   description:

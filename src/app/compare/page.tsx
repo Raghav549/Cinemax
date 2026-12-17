@@ -3,6 +3,8 @@ import Link from "next/link";
 import { getAiModelBySlug, getAiToolBySlug, listAiModels, listAiTools } from "@/lib/content";
 import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Compare AI Tools & Models Side by Side",
   description:

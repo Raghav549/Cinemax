@@ -4,6 +4,8 @@ import { listArticles } from "@/lib/content";
 import { ArticleCard } from "@/components/ContentCard";
 import { canonical, breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "News — Entertainment, Technology & AI",
   description:

@@ -4,6 +4,8 @@ import { listAiModels } from "@/lib/content";
 import { AiModelCard } from "@/components/ContentCard";
 import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "AI Models Directory — LLMs, Image, Video & Reasoning Models",
   description:

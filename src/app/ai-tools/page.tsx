@@ -4,6 +4,8 @@ import { listAiTools } from "@/lib/content";
 import { AiToolCard } from "@/components/ContentCard";
 import { breadcrumbJsonLd, canonical, jsonLdScript } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "AI Tools Directory — Free, Paid & Open-Source AI Applications",
   description:
