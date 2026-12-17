@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type MouseEvent, useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import type { PublicAdConfig } from "@/lib/ads";
 
 const SESSION_KEY = "cinemax:ad:session";
@@ -79,6 +80,7 @@ async function recordEvent(event: string, sessionId: string) {
  *  - no hidden requests, no forced redirects, no artificial clicks.
  */
 export default function SponsoredPopup() {
+  const pathname = usePathname();
   const [config, setConfig] = useState<PublicAdConfig | null>(null);
   const [visible, setVisible] = useState(false);
   const [sessionId] = useState(() => {
@@ -96,8 +98,9 @@ export default function SponsoredPopup() {
   const closeRef = useRef<HTMLButtonElement>(null);
   const timerRef = useRef<number | null>(null);
 
-  // Load the public ad configuration once.
+  // Load the public ad configuration once, but never on the private admin surface.
   useEffect(() => {
+    if (pathname.startsWith("/gate-keeper")) return;
     let cancelled = false;
     fetch("/api/ads/config", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
@@ -108,10 +111,11 @@ export default function SponsoredPopup() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [pathname]);
 
   // Decide whether the popup may appear, then schedule it.
   useEffect(() => {
+    if (pathname.startsWith("/gate-keeper")) return;
     if (!config || !config.enabled) return;
     if (isMobileDevice() ? !config.showOnMobile : !config.showOnDesktop) return;
 
@@ -134,7 +138,15 @@ export default function SponsoredPopup() {
     return () => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
     };
-  }, [config, sessionId]);
+  }, [config, sessionId, pathname]);
+
+  useEffect(() => {
+    const hideDuringFullscreen = () => {
+      if (document.fullscreenElement) setVisible(false);
+    };
+    document.addEventListener("fullscreenchange", hideDuringFullscreen);
+    return () => document.removeEventListener("fullscreenchange", hideDuringFullscreen);
+  }, []);
 
   const close = useCallback(
     (event: "close" | "dismiss") => {
@@ -144,10 +156,17 @@ export default function SponsoredPopup() {
     [sessionId]
   );
 
-  const onClick = useCallback(() => {
+  const onClick = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
+    if (!event.isTrusted) {
+      event.preventDefault();
+      return;
+    }
     const session = readSession();
     writeSession({ ...session, clicked: session.clicked + 1 });
     void recordEvent("click", sessionId);
+    // Preserve the dashboard's existing reported-click count. The anchor
+    // itself remains the only outbound action and is never redirected.
+    void fetch("/api/sponsor", { method: "POST", keepalive: true }).catch(() => undefined);
     setVisible(false);
   }, [sessionId]);
 
@@ -165,7 +184,7 @@ export default function SponsoredPopup() {
     return () => window.removeEventListener("keydown", onKey);
   }, [visible, close]);
 
-  if (!visible || !config) return null;
+  if (pathname.startsWith("/gate-keeper") || !visible || !config) return null;
 
   return (
     <div

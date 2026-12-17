@@ -31,6 +31,7 @@ export async function GET(req: NextRequest) {
     const rawLimit = Number.parseInt(searchParams.get("limit") || "250", 10);
     const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(rawLimit, 1), 1000) : 250;
 
+    if ((includeUnavailable || status) && !await isAdmin(req)) return unauthorized();
     const conditions: SQL[] = [];
 
     if (!includeUnavailable && !status) {

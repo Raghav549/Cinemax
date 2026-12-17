@@ -5,8 +5,6 @@ export const dynamic = "force-dynamic";
 const STATIC_PAGES: SitemapEntry[] = [
   { url: "/", changeFrequency: "daily", priority: 1 },
   { url: "/categories", changeFrequency: "weekly", priority: 0.8 },
-  { url: "/search", changeFrequency: "weekly", priority: 0.5 },
-  { url: "/watchlist", changeFrequency: "monthly", priority: 0.4 },
   { url: "/news", changeFrequency: "daily", priority: 0.9 },
   { url: "/ai-tools", changeFrequency: "daily", priority: 0.9 },
   { url: "/ai-models", changeFrequency: "daily", priority: 0.9 },
@@ -27,27 +25,6 @@ const STATIC_PAGES: SitemapEntry[] = [
   { url: "/disclaimer", changeFrequency: "monthly", priority: 0.4 },
 ];
 
-const TOOL_SLUGS = [
-  "subtitle-time-machine",
-  "marathon-planner",
-  "color-palette-extractor",
-  "ai-hardware-calculator",
-  "token-analyzer",
-  "video-storage-calculator",
-  "metadata-cleaner",
-  "text-diff-detector",
-  "qr-studio",
-  "screen-crop-simulator",
-];
-
 export async function GET() {
-  const entries: SitemapEntry[] = [
-    ...STATIC_PAGES,
-    ...TOOL_SLUGS.map((slug) => ({
-      url: `/tools/${slug}`,
-      changeFrequency: "weekly" as const,
-      priority: 0.7,
-    })),
-  ];
-  return xmlResponse(sitemapXml(entries), 86400);
+  return xmlResponse(sitemapXml(STATIC_PAGES), 86400);
 }

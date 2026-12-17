@@ -1,4 +1,5 @@
 "use client";
+import Sponsor from "./Sponsor";
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -216,6 +217,7 @@ export default function AdminDashboard() {
         </div>
         <button onClick={() => fetch("/api/admin/logout",{method:"POST"}).then(() => router.push("/gate-keeper"))} style={{ padding: "10px 20px", borderRadius: 12, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.5)", cursor: "pointer", fontSize: 11, fontWeight: 700 }}>Logout</button>
       </header>
+      <Sponsor />
 
       {/* Database problems are reported here instead of silently rendering zeros */}
       {loadError && (

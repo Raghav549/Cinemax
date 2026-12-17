@@ -87,7 +87,7 @@ export default async function AiToolDetailPage({ params }: PageProps) {
     url: tool.websiteUrl || undefined,
     rating: tool.rating,
     ratingSource: tool.ratingSource || undefined,
-    pricingModel: tool.pricingModel,
+    pricingModel: tool.pricingModel ?? undefined,
   });
 
   return (

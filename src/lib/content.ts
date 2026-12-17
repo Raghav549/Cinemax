@@ -69,8 +69,10 @@ export async function relatedArticles(article: ArticleRow, limit = 4): Promise<A
   const clauses: SQL[] = [];
   if (article.category) clauses.push(eq(articles.category, article.category));
   if (article.kind) clauses.push(eq(articles.kind, article.kind));
-  if (clauses.length) conditions.push(or(...clauses));
-  conditions.push(eq(articles.slug, article.slug) ? undefined : undefined);
+  if (clauses.length) {
+    const relatedClause = or(...clauses);
+    if (relatedClause) conditions.push(relatedClause);
+  }
   const rows = await withDb((db) =>
     db
       .select()

@@ -8,7 +8,6 @@ import {
   breadcrumbJsonLd,
   canonical,
   excerptOf,
-  faqJsonLd,
   jsonLdScript,
 } from "@/lib/seo";
 
@@ -20,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   if (!article) return { title: "Article not found" };
-  const description = article.excerpt || excerptOf(article.body);
+  const description = article.excerpt || excerptOf(article.body ?? "");
   return {
     title: article.title,
     description,
@@ -59,13 +58,13 @@ export default async function ArticleDetailPage({ params }: PageProps) {
   ]);
   const structured = articleJsonLd({
     title: article.title,
-    excerpt: article.excerpt || excerptOf(article.body),
+    excerpt: article.excerpt || excerptOf(article.body ?? ""),
     path: `/articles/${article.slug}`,
     image: article.coverUrl || undefined,
     publishedAt: published?.toISOString(),
     updatedAt: updated?.toISOString(),
-    authorName: article.authorName,
-    kind: article.kind,
+    authorName: article.authorName ?? undefined,
+    kind: article.kind ?? undefined,
   });
 
   return (
@@ -106,7 +105,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
       <article
         className="content-body"
-        dangerouslySetInnerHTML={{ __html: article.body }}
+        dangerouslySetInnerHTML={{ __html: article.body ?? "" }}
       />
 
       {(article.sourceUrl || article.attribution) && (

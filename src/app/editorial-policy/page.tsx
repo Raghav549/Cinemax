@@ -98,7 +98,7 @@ export default function EditorialPolicyPage() {
             <>
               <p>
                 Errors are corrected promptly, visibly, and recorded in the
-                page's correction history. See the{" "}
+                page&apos;s correction history. See the{" "}
                 <a href="/corrections">corrections policy</a> for the full
                 process.
               </p>

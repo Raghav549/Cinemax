@@ -32,7 +32,7 @@ export default function ContactPage() {
                 If you find an error in any article, ranking, AI tool or model
                 entry, please send the page URL, the claim you believe is wrong,
                 and a source that supports the correction. Verified corrections
-                are applied promptly and recorded in the page's correction
+                are applied promptly and recorded in the page&apos;s correction
                 history. See our <a href="/corrections">corrections policy</a>{" "}
                 and <a href="/fact-checking">fact-checking policy</a>.
               </p>

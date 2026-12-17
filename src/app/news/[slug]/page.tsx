@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   if (!article) return { title: "Story not found" };
-  const description = article.excerpt || excerptOf(article.body);
+  const description = article.excerpt || excerptOf(article.body ?? "");
   return {
     title: article.title,
     description,
@@ -58,13 +58,13 @@ export default async function NewsArticlePage({ params }: PageProps) {
   ]);
   const structured = articleJsonLd({
     title: article.title,
-    excerpt: article.excerpt || excerptOf(article.body),
+    excerpt: article.excerpt || excerptOf(article.body ?? ""),
     path: `/news/${article.slug}`,
     image: article.coverUrl || undefined,
     publishedAt: published?.toISOString(),
     updatedAt: updated?.toISOString(),
-    authorName: article.authorName,
-    kind: article.kind,
+    authorName: article.authorName ?? undefined,
+    kind: article.kind ?? undefined,
   });
 
   return (
@@ -105,7 +105,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
 
       <article
         className="content-body"
-        dangerouslySetInnerHTML={{ __html: article.body }}
+        dangerouslySetInnerHTML={{ __html: article.body ?? "" }}
       />
 
       {(article.sourceUrl || article.attribution) && (

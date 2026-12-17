@@ -48,7 +48,6 @@
 
 ## Sitemaps
 - [Sitemap index](https://cinemaxtv.space/sitemap.xml)
-- [Movies sitemap](https://cinemaxtv.space/sitemaps/movies.xml)
 - [News sitemap](https://cinemaxtv.space/sitemaps/news.xml)
 - [AI sitemap](https://cinemaxtv.space/sitemaps/ai.xml)
 - [Tools sitemap](https://cinemaxtv.space/sitemaps/tools.xml)

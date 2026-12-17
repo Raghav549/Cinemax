@@ -43,7 +43,7 @@ export default async function ComparePage({
   if (itemA && itemB && compareType === "tool" && "pricingModel" in itemA && "pricingModel" in itemB) {
     rows.push(
       { label: "Organization", a: itemA.organization || "—", b: itemB.organization || "—" },
-      { label: "Pricing model", a: itemA.pricingModel, b: itemB.pricingModel },
+      { label: "Pricing model", a: itemA.pricingModel || "Not specified", b: itemB.pricingModel || "Not specified" },
       { label: "Pricing details", a: itemA.pricingDetails || "Not publicly disclosed", b: itemB.pricingDetails || "Not publicly disclosed" },
       { label: "Free tier", a: itemA.freeTier ? "Yes" : "No", b: itemB.freeTier ? "Yes" : "No" },
       { label: "Open source", a: itemA.openSource ? "Yes" : "No", b: itemB.openSource ? "Yes" : "No" },

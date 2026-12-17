@@ -111,7 +111,7 @@ export default function HomePage() {
             ) : (
               <EmptyState
                 title={`Nothing on ${activePlatform.name} yet`}
-                description="Titles become available here as soon as the studio lists this platform for them."
+                description="Titles become available here when listed on this platform."
                 icon="film"
               >
                 <button className="cinematic-button button-secondary platform-empty-reset" type="button" onClick={() => setPlatform(null)}>
@@ -135,7 +135,7 @@ export default function HomePage() {
             ) : (
               <EmptyState
                 title="Your library is ready"
-                description="Titles added in the studio appear here."
+                description="Check back for new releases."
                 icon={collectionIcon("movies")}
               />
             )}

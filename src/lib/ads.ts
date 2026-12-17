@@ -1,3 +1,4 @@
+import { getPool } from "@/db";
 import { withDb } from "@/db/with-db";
 import { adSettings } from "@/db/schema";
 
@@ -28,27 +29,59 @@ export const DEFAULT_AD_CONFIG: PublicAdConfig = {
 };
 
 /**
- * Public-safe ad configuration. Only fields a visitor's browser needs are
- * exposed; nothing about the admin surface or analytics internals leaks.
+ * Public-safe ad configuration. The URL is intentionally fixed to the
+ * approved Monetag Direct Link; the private sponsor settings control only
+ * whether and how often the popup is shown, and the device class.
  */
 export async function getPublicAdConfig(): Promise<PublicAdConfig> {
+  let config = DEFAULT_AD_CONFIG;
+
   try {
     const rows = await withDb((db) => db.select().from(adSettings).limit(1));
     const row = rows[0];
-    if (!row) return DEFAULT_AD_CONFIG;
-    return {
-      enabled: row.enabled ?? true,
-      directLinkUrl: row.directLinkUrl || DEFAULT_AD_CONFIG.directLinkUrl,
-      popupTitle: row.popupTitle || DEFAULT_AD_CONFIG.popupTitle,
-      popupMessage: row.popupMessage || DEFAULT_AD_CONFIG.popupMessage,
-      popupCtaLabel: row.popupCtaLabel || DEFAULT_AD_CONFIG.popupCtaLabel,
-      maxPerSession: row.maxPerSession ?? 2,
-      cooldownMinutes: row.cooldownMinutes ?? 30,
-      showOnMobile: row.showOnMobile ?? true,
-      showOnDesktop: row.showOnDesktop ?? true,
-      delaySeconds: row.delaySeconds ?? 8,
-    };
+    if (row) {
+      config = {
+        enabled: row.enabled ?? DEFAULT_AD_CONFIG.enabled,
+        directLinkUrl: DEFAULT_AD_CONFIG.directLinkUrl,
+        popupTitle: row.popupTitle || DEFAULT_AD_CONFIG.popupTitle,
+        popupMessage: row.popupMessage || DEFAULT_AD_CONFIG.popupMessage,
+        popupCtaLabel: row.popupCtaLabel || DEFAULT_AD_CONFIG.popupCtaLabel,
+        maxPerSession: Math.max(1, Math.min(2, row.maxPerSession ?? DEFAULT_AD_CONFIG.maxPerSession)),
+        cooldownMinutes: Math.max(0, row.cooldownMinutes ?? DEFAULT_AD_CONFIG.cooldownMinutes),
+        showOnMobile: row.showOnMobile ?? DEFAULT_AD_CONFIG.showOnMobile,
+        showOnDesktop: row.showOnDesktop ?? DEFAULT_AD_CONFIG.showOnDesktop,
+        delaySeconds: Math.max(0, row.delaySeconds ?? DEFAULT_AD_CONFIG.delaySeconds),
+      };
+    }
   } catch {
-    return DEFAULT_AD_CONFIG;
+    // Database configuration is optional at build time; use safe public defaults.
   }
+
+  // The dashboard's sponsor controls predate the ad_settings schema. Prefer
+  // their enabled/device/frequency values when that table has been migrated so
+  // the private controls govern the single public popup rather than a second
+  // overlapping offer component.
+  try {
+    const { rows } = await getPool().query(
+      "select enabled, device, cap, cooldown from sponsor_settings where id=1",
+    );
+    const sponsor = rows[0];
+    if (sponsor) {
+      const device = sponsor.device === "mobile" || sponsor.device === "desktop" ? sponsor.device : "all";
+      const cap = Number(sponsor.cap);
+      const cooldown = Number(sponsor.cooldown);
+      config = {
+        ...config,
+        enabled: Boolean(sponsor.enabled),
+        maxPerSession: Number.isFinite(cap) ? Math.max(1, Math.min(2, Math.floor(cap))) : config.maxPerSession,
+        cooldownMinutes: Number.isFinite(cooldown) ? Math.max(1, Math.min(1440, Math.floor(cooldown))) : config.cooldownMinutes,
+        showOnMobile: device !== "desktop",
+        showOnDesktop: device !== "mobile",
+      };
+    }
+  } catch {
+    // The migration is optional in local development; the ads table remains the fallback.
+  }
+
+  return config;
 }

@@ -30,7 +30,7 @@ export default function CorrectionsPage() {
             <>
               <p>
                 When CineMax publishes something incorrect, we correct it as
-                quickly as possible, change the page's update date, and record
+                quickly as possible, change the page&apos;s update date, and record
                 the correction so readers can see what changed and when.
                 Corrections are never made silently.
               </p>

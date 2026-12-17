@@ -1,7 +1,7 @@
 import { sitemapXml, xmlResponse, type SitemapEntry } from "@/lib/sitemap";
 import { withDb } from "@/db/with-db";
 import { articles } from "@/db/schema";
-import { and, desc, eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
 

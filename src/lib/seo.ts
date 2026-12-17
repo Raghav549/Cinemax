@@ -1,8 +1,4 @@
-/**
- * Central SEO configuration. The canonical production origin is always
- * https://cinemaxtv.space; NEXT_PUBLIC_SITE_URL may override it for previews,
- * but a deployment hostname is never treated as canonical.
- */
+/** Central SEO configuration for the exclusive production origin. */
 
 export const SITE_NAME = "CineMax";
 export const SITE_TAGLINE =
@@ -11,14 +7,6 @@ export const SITE_DESCRIPTION =
   "CineMax is a multipurpose discovery platform for movies, animated films, anime, web series, entertainment and technology news, AI tools, AI models, knowledge articles and free online utilities.";
 
 export function siteUrl(): string {
-  const configured = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim().replace(/\/+$/, "");
-  try {
-    if (configured && !/\.vercel\.app$/i.test(new URL(configured).hostname)) {
-      return configured;
-    }
-  } catch {
-    // Malformed value falls back to the official domain.
-  }
   return "https://cinemaxtv.space";
 }
 
