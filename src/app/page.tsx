@@ -146,7 +146,9 @@ export default function HomePage() {
           <div>
             <Link href="/categories">Explore</Link>
             <Link href="/watchlist">Watchlist</Link>
-            <Link href="/gate-keeper">Studio</Link>
+            <Link href="/news">News</Link>
+            <Link href="/ai-tools">AI Tools</Link>
+            <Link href="/tools">Utilities</Link>
           </div>
           <span>© {new Date().getFullYear()} Cinemax</span>
           {/* Website-only documents. The Android shell hides this row, so the
