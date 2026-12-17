@@ -180,7 +180,8 @@ section("What the component is allowed to do");
   check(/@keyframes app-promo-rise/.test(css), "its entrance is a composited animation");
   check(/prefers-reduced-motion[^}]*\{[\s\S]{0,200}\.app-promo/.test(css), "reduced-motion users get it without animation");
   check(/html\[data-cinemax-app="android"\]\s*\.app-promo\s*\{[\s\S]{0,80}display:\s*none/.test(css), "the app itself hides it");
-  check(/position:\s*fixed/.test(css) && !/backdrop-filter/.test(css.slice(css.indexOf(".app-promo"))), "it floats without a backdrop over the page");
+  const promoRule = /\.app-promo\s*\{([^}]*)\}/s.exec(css)?.[1] ?? "";
+  check(/position:\s*fixed/.test(promoRule) && !/backdrop-filter/.test(promoRule), "it floats without a backdrop over the page");
 }
 
 console.log(`\nchecks: ${checks}, failures: ${failures}`);

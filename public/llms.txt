@@ -1,0 +1,55 @@
+# CineMax
+
+> CineMax (https://cinemaxtv.space) is a multipurpose discovery platform for movies, animated films, anime, web series, entertainment and technology news, AI tools, AI models, knowledge articles, rankings and free online utilities. Content is original editorial work, verified against official sources, with attribution and correction history.
+
+## Movies & Series
+- [Movies](https://cinemaxtv.space/category/movies): Verified feature films available for playback.
+- [Anime](https://cinemaxtv.space/category/anime): Japanese animated features and series.
+- [Animation](https://cinemaxtv.space/category/animation): Animated movies and open-license animation.
+- [Latest Releases](https://cinemaxtv.space/category/new-releases): Recently released titles.
+- [Coming Soon](https://cinemaxtv.space/category/coming-soon): Upcoming releases with official metadata.
+- [Top Rated](https://cinemaxtv.space/category/top-rated): Highest-rated titles in the library.
+- [Search](https://cinemaxtv.space/search): Universal search across movies, AI tools, models, articles and utilities.
+
+## News
+- [News](https://cinemaxtv.space/news): Entertainment, technology and AI news.
+- [News RSS feed](https://cinemaxtv.space/feed.xml): Latest editorial content as RSS 2.0.
+- [Google News sitemap](https://cinemaxtv.space/sitemaps/news-google.xml): Recent news for Google News.
+
+## AI Tools & Models
+- [AI Tools directory](https://cinemaxtv.space/ai-tools): Searchable directory of AI applications, agents and developer tools with pricing, licensing and use cases.
+- [AI Models directory](https://cinemaxtv.space/ai-models): AI models with architecture, modalities, context windows, benchmarks, pricing and version history.
+- [Compare](https://cinemaxtv.space/compare): Side-by-side comparisons of AI tools and models.
+
+## Knowledge & Rankings
+- [Articles](https://cinemaxtv.space/articles): Educational articles, tutorials, reviews and knowledge-library entries.
+- [Rankings](https://cinemaxtv.space/rankings): Top 10 lists and best-of rankings with transparent methodology.
+
+## Free Online Utilities (no account, no API keys, runs in the browser)
+- [Subtitle Time Machine](https://cinemaxtv.space/tools/subtitle-time-machine): Fix SRT/VTT subtitle timing.
+- [Movie Marathon Planner](https://cinemaxtv.space/tools/marathon-planner): Plan movie schedules with breaks.
+- [Color Palette Extractor](https://cinemaxtv.space/tools/color-palette-extractor): Extract HEX/RGB/CSS palettes from images.
+- [AI Hardware Calculator](https://cinemaxtv.space/tools/ai-hardware-calculator): Estimate RAM/VRAM for AI models.
+- [Token Analyzer](https://cinemaxtv.space/tools/token-analyzer): Estimate a prompt budget with a transparent characters-divided-by-four heuristic; provider counts may differ.
+- [Video Storage Calculator](https://cinemaxtv.space/tools/video-storage-calculator): Estimate size from duration and average bitrate, or solve bitrate from a target size.
+- [Metadata Cleaner](https://cinemaxtv.space/tools/metadata-cleaner): Check common image metadata markers and re-encode locally; not a forensic guarantee.
+- [Text Diff Detector](https://cinemaxtv.space/tools/text-diff-detector): Local word-like token diff, matched-token ratio, and exact shared-paragraph detection.
+- [QR Studio](https://cinemaxtv.space/tools/qr-studio): Generate QR codes (PNG/SVG export).
+- [Screen Crop Simulator](https://cinemaxtv.space/tools/screen-crop-simulator): Enter dimensions and preview center crop or letterboxing at common aspect ratios.
+
+## Editorial & Legal
+- [About](https://cinemaxtv.space/about)
+- [Editorial Policy](https://cinemaxtv.space/editorial-policy)
+- [Fact Checking Policy](https://cinemaxtv.space/fact-checking)
+- [Corrections Policy](https://cinemaxtv.space/corrections)
+- [Advertising Disclosure](https://cinemaxtv.space/advertising)
+- [Privacy Policy](https://cinemaxtv.space/privacy)
+- [Attributions](https://cinemaxtv.space/attributions)
+
+## Sitemaps
+- [Sitemap index](https://cinemaxtv.space/sitemap.xml)
+- [News sitemap](https://cinemaxtv.space/sitemaps/news.xml)
+- [AI sitemap](https://cinemaxtv.space/sitemaps/ai.xml)
+- [Tools sitemap](https://cinemaxtv.space/sitemaps/tools.xml)
+- [Rankings sitemap](https://cinemaxtv.space/sitemaps/rankings.xml)
+- [Pages sitemap](https://cinemaxtv.space/sitemaps/pages.xml)

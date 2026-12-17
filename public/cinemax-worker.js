@@ -1,5 +1,8 @@
+// CineMax offline support. The Monetag verification worker is served
+// separately at /sw.js; this application worker owns the root scope and is
+// registered from the site layout at /cinemax-worker.js.
 // Bump this version whenever the caching strategy changes so old caches are cleared.
-const CACHE = "cinemax-prism-v7";
+const CACHE = "cinemax-prism-v8";
 const PRECACHE = ["/offline.html", "/manifest.json", "/icon-192.png", "/icon-512.png", "/brand/cinemax-symbol.svg"];
 
 self.addEventListener("install", (e) => {
@@ -27,6 +30,10 @@ self.addEventListener("fetch", (e) => {
 
   // Only handle same-origin requests (let images from TMDB etc. go straight to the network).
   if (url.origin !== self.location.origin) return;
+
+  // The Monetag verification file must always come from the network so the
+  // verification service sees the current, original content.
+  if (url.pathname === "/sw.js") return;
 
   // API calls: network only, JSON error when offline
   if (url.pathname.startsWith("/api/")) {

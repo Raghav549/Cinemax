@@ -138,6 +138,10 @@ public final class NavigationPolicy {
             "/attributions",
             "/disclaimer",
             "/privacy",
+            // The private administration surface is never part of the app:
+            // it is reachable only through the website's own private route,
+            // and the app neither renders it nor hands it to a browser.
+            "/gate-keeper",
     };
 
     /**

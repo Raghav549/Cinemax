@@ -19,7 +19,7 @@ export default function Sponsor() {
   }, []);
   return (
     <details style={{ padding: 20 }}>
-      <summary>Sponsored offers · Home</summary>
+      <summary>Sponsored offer popup</summary>
       {data && (
         <form
           style={{ display: "grid", gap: 12, maxWidth: 400, paddingTop: 16 }}
@@ -46,7 +46,7 @@ export default function Sponsor() {
               type="checkbox"
               defaultChecked={data.enabled}
             />{" "}
-            Enable homepage popup
+            Enable sponsored popup
           </label>
           <label>
             Screen{" "}

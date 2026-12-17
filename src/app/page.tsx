@@ -1,5 +1,4 @@
 "use client";
-import SponsoredOffer from "@/components/SponsoredOffer";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -78,7 +77,6 @@ export default function HomePage() {
   return (
     <main className="home-shell" id="main-content" tabIndex={-1}>
       <HeroSlider />
-      <SponsoredOffer />
       <div className="home-content">
         {(movies.length > 0 || loading) && (
           <PlatformRail active={platform} counts={platformCounts} onSelect={setPlatform} />
@@ -148,6 +146,9 @@ export default function HomePage() {
           <div>
             <Link href="/categories">Explore</Link>
             <Link href="/watchlist">Watchlist</Link>
+            <Link href="/news">News</Link>
+            <Link href="/ai-tools">AI Tools</Link>
+            <Link href="/tools">Utilities</Link>
           </div>
           <span>© {new Date().getFullYear()} Cinemax</span>
           {/* Website-only documents. The Android shell hides this row, so the

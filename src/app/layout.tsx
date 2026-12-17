@@ -5,6 +5,7 @@ import "./globals.css";
 import SplashScreen from "@/components/SplashScreen";
 import AppChrome from "@/components/AppChrome";
 import AppPromo from "@/components/AppPromo";
+import SponsoredPopup from "@/components/SponsoredPopup";
 
 const manrope = localFont({ src: "./fonts/manrope.woff2", display: "swap", variable: "--font-manrope", weight: "200 800" });
 const outfit = localFont({ src: "./fonts/outfit.woff2", display: "swap", variable: "--font-outfit", weight: "100 900" });
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <SplashScreen />
       <AppChrome>{children}</AppChrome>
       <AppPromo />
+      <SponsoredPopup />
       <script dangerouslySetInnerHTML={{ __html: `
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', () => { navigator.serviceWorker.register('/cinemax-worker.js').catch(() => {}); });
