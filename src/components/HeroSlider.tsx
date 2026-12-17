@@ -148,15 +148,15 @@ export default function HeroSlider() {
         <div className="hero-copy">
           <Logo className="hero-empty-logo" />
           <h1 className="hero-title">{error ? "Library unavailable" : "Your library is ready"}</h1>
-          <p className="hero-empty-copy">{error || "Add your first titles in the Cinemax studio."}</p>
+          <p className="hero-empty-copy">{error || "Check back for new releases."}</p>
           <div className="hero-actions">
             {error ? (
               <CinematicButton onClick={refresh} icon={<Icon name="refresh" />}>
                 Try again
               </CinematicButton>
             ) : (
-              <CinematicLink href="/gate-keeper" icon={<Icon name="plus" />}>
-                Open studio
+              <CinematicLink href="/categories" icon={<Icon name="plus" />}>
+                Explore categories
               </CinematicLink>
             )}
           </div>

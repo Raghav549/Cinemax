@@ -1,4 +1,5 @@
 "use client";
+import SponsoredOffer from "@/components/SponsoredOffer";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -77,6 +78,7 @@ export default function HomePage() {
   return (
     <main className="home-shell" id="main-content" tabIndex={-1}>
       <HeroSlider />
+      <SponsoredOffer />
       <div className="home-content">
         {(movies.length > 0 || loading) && (
           <PlatformRail active={platform} counts={platformCounts} onSelect={setPlatform} />
@@ -111,7 +113,7 @@ export default function HomePage() {
             ) : (
               <EmptyState
                 title={`Nothing on ${activePlatform.name} yet`}
-                description="Titles become available here as soon as the studio lists this platform for them."
+                description="Titles become available here when listed on this platform."
                 icon="film"
               >
                 <button className="cinematic-button button-secondary platform-empty-reset" type="button" onClick={() => setPlatform(null)}>
@@ -135,7 +137,7 @@ export default function HomePage() {
             ) : (
               <EmptyState
                 title="Your library is ready"
-                description="Titles added in the studio appear here."
+                description="Check back for new releases."
                 icon={collectionIcon("movies")}
               />
             )}
@@ -146,7 +148,6 @@ export default function HomePage() {
           <div>
             <Link href="/categories">Explore</Link>
             <Link href="/watchlist">Watchlist</Link>
-            <Link href="/gate-keeper">Studio</Link>
           </div>
           <span>© {new Date().getFullYear()} Cinemax</span>
           {/* Website-only documents. The Android shell hides this row, so the

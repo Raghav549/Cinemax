@@ -46,7 +46,6 @@ export default function Header() {
         <div className="header-actions">
           <Link href="/search" className="header-search" aria-label="Search movies and shows" aria-current={pathname === "/search" ? "page" : undefined}><Icon name="search" /><span>Search titles</span><kbd>/</kbd></Link>
           <Link href="/watchlist" className="header-icon-link" aria-label={`Open watchlist${savedIds.size ? `, ${savedIds.size} saved titles` : ""}`} aria-current={pathname === "/watchlist" ? "page" : undefined}><Icon name="bookmark" />{savedIds.size > 0 && <span className="header-count" aria-hidden="true">{savedIds.size > 99 ? "99+" : savedIds.size}</span>}</Link>
-          <Link href="/gate-keeper" className="header-studio" aria-label="Open Cinemax studio" title="Cinemax studio">C</Link>
         </div>
       </div>
     </header>
