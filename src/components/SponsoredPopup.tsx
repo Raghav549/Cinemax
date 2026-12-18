@@ -51,6 +51,11 @@ function isMobileDevice(): boolean {
   return window.matchMedia("(max-width: 768px)").matches;
 }
 
+/** Sensitive, personal or task-critical routes never receive ad UI or tracking. */
+function isAdRestrictedPath(pathname: string): boolean {
+  return /^\/(?:gate-keeper|api|watchlist|movie|account|auth|login|signup|register|checkout|payment|consent)(?:\/|$)/i.test(pathname);
+}
+
 async function recordEvent(event: string, sessionId: string) {
   try {
     await fetch("/api/ads/event", {
@@ -100,7 +105,7 @@ export default function SponsoredPopup() {
 
   // Load the public ad configuration once, but never on the private admin surface.
   useEffect(() => {
-    if (pathname.startsWith("/gate-keeper")) return;
+    if (isAdRestrictedPath(pathname)) return;
     let cancelled = false;
     fetch("/api/ads/config", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
@@ -115,7 +120,7 @@ export default function SponsoredPopup() {
 
   // Decide whether the popup may appear, then schedule it.
   useEffect(() => {
-    if (pathname.startsWith("/gate-keeper")) return;
+    if (isAdRestrictedPath(pathname)) return;
     if (!config || !config.enabled) return;
     if (isMobileDevice() ? !config.showOnMobile : !config.showOnDesktop) return;
 
@@ -184,7 +189,7 @@ export default function SponsoredPopup() {
     return () => window.removeEventListener("keydown", onKey);
   }, [visible, close]);
 
-  if (pathname.startsWith("/gate-keeper") || !visible || !config) return null;
+  if (isAdRestrictedPath(pathname) || !visible || !config) return null;
 
   return (
     <div

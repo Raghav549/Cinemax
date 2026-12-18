@@ -23,7 +23,10 @@ export async function GET() {
       priority: 0.8,
     }));
   } catch {
-    entries = [];
+    return new Response("Sitemap temporarily unavailable", {
+      status: 503,
+      headers: { "Retry-After": "300", "Cache-Control": "no-store" },
+    });
   }
   return xmlResponse(sitemapXml(entries), 3600);
 }

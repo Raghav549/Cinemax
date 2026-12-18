@@ -3,16 +3,10 @@ import type { ReactNode } from "react";
 import { loadTitleForShare, titleMetadata } from "@/lib/share-server";
 
 /**
- * Metadata only.
- *
- * The detail screen itself is a client component (it streams, plays video and
- * keeps resume state), so it cannot export `generateMetadata`. This pass-through
- * layout adds the Open Graph / Twitter card for the title without touching the
- * rendered page: same markup, same providers, same layout.
- *
- * The read is a single indexed row and failures are swallowed by
- * `loadTitleForShare`, so a database hiccup degrades the social preview and
- * never the page.
+ * The playback experience remains client-interactive, while its metadata and
+ * initial public title facts are generated server-side from the same indexed
+ * database record. The shared loader safely degrades to generic metadata if the
+ * database is not configured or temporarily unavailable.
  */
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;

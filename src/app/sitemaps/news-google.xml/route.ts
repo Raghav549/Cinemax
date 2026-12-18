@@ -58,7 +58,10 @@ export async function GET() {
       })
       .join("\n");
   } catch {
-    items = "";
+    return new Response("News sitemap temporarily unavailable", {
+      status: 503,
+      headers: { "Retry-After": "300", "Cache-Control": "no-store" },
+    });
   }
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

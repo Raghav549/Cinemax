@@ -6,6 +6,7 @@ import SplashScreen from "@/components/SplashScreen";
 import AppChrome from "@/components/AppChrome";
 import AppPromo from "@/components/AppPromo";
 import SponsoredPopup from "@/components/SponsoredPopup";
+import { jsonLdScript, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 const manrope = localFont({ src: "./fonts/manrope.woff2", display: "swap", variable: "--font-manrope", weight: "200 800" });
 const outfit = localFont({ src: "./fonts/outfit.woff2", display: "swap", variable: "--font-outfit", weight: "100 900" });
@@ -15,8 +16,24 @@ const siteUrl = "https://cinemaxtv.space";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION, other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : {} },
-  title: { default: "Cinemax — Movies & Series", template: "%s · Cinemax" },
-  description: "Discover movies, series and anime. Save your favourites and pick up where you left off on Cinemax.",
+  title: {
+    default: "CineMax — Movies, Series, Anime, AI & Online Tools",
+    template: "%s · CineMax",
+  },
+  description: "Discover movies, series and anime, explore AI tools and models, read entertainment and technology news, and use practical browser-based utilities on CineMax.",
+  openGraph: {
+    type: "website",
+    siteName: "CineMax",
+    title: "CineMax — Movies, Series, Anime, AI & Online Tools",
+    description: "Explore entertainment, technology and useful browser-based tools on CineMax.",
+    images: [{ url: "/cinemax-hero.jpg", width: 1200, height: 630, alt: "CineMax entertainment and discovery" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CineMax — Movies, Series, Anime, AI & Online Tools",
+    description: "Explore entertainment, technology and useful browser-based tools on CineMax.",
+    images: ["/cinemax-hero.jpg"],
+  },
   manifest: "/manifest.json",
   icons: [
     { rel: "icon", url: "/brand/cinemax-symbol.svg", type: "image/svg+xml" },
@@ -35,6 +52,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en" suppressHydrationWarning>
     <body className={`${manrope.variable} ${outfit.variable}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd()) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(websiteJsonLd()) }} />
       <script dangerouslySetInnerHTML={{ __html: `try { if (sessionStorage.getItem('cinemax:prism-intro:v1') === '1') document.documentElement.dataset.cinemaxIntro = 'seen'; } catch {}` }} />
       <SplashScreen />
       <AppChrome>{children}</AppChrome>
