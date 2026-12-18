@@ -44,7 +44,10 @@ export async function GET() {
       });
     }
   } catch {
-    // Serve an empty (but valid) sitemap rather than 500.
+    return new Response("Sitemap temporarily unavailable", {
+      status: 503,
+      headers: { "Retry-After": "300", "Cache-Control": "no-store" },
+    });
   }
   return xmlResponse(sitemapXml(entries), 3600);
 }

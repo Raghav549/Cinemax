@@ -5,6 +5,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "audit:seo": "node scripts/seo-audit.mjs",
+    "audit:seo:full": "node scripts/seo-audit.mjs --audit-pages",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "verify:api": "node scripts/verify-admin.mjs",

@@ -25,8 +25,13 @@ export async function GET() {
       sitemapUrls.push(`/maps/movies-${page}.xml`);
     }
   } catch {
-    // The editorial and static child sitemaps remain discoverable even when
-    // the movie database is temporarily unavailable.
+    // A partial index without the database-backed movie maps misrepresents the
+    // URL inventory. Make the failure retryable rather than returning a
+    // successful sitemap that silently omits eligible movie records.
+    return new Response("Sitemap index temporarily unavailable", {
+      status: 503,
+      headers: { "Retry-After": "300", "Cache-Control": "no-store" },
+    });
   }
 
   return xmlResponse(

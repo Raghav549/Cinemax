@@ -36,7 +36,12 @@ export async function GET() {
       image: row.coverUrl || undefined,
     }));
   } catch {
-    entries = [];
+    // Do not turn a database outage into a successful, empty sitemap. Search
+    // engines can retry a temporary 503; a 200 empty sitemap hides missing URLs.
+    return new Response("Sitemap temporarily unavailable", {
+      status: 503,
+      headers: { "Retry-After": "300", "Cache-Control": "no-store" },
+    });
   }
   return xmlResponse(sitemapXml(entries), 3600);
 }
